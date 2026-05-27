@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Where Map Test</title>
+
+    <!-- Leaflet CSS for map styling -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+    <!-- Leaflet JavaScript library -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <style>
+        #map {
+            height: 500px;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>My Locations</h1>
+
+    <!-- This is where the map will appear -->
+    <div id="map"></div>
+
+    <!-- Load your generated data file -->
+    <script src="where.js"></script>
+
+    <script>
+        // Create the map
+        let map = L.map('map').setView([20, 0], 2);
+
+        // Add OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19
+        }).addTo(map);
+
+        // Create a group to hold all markers
+        let markers = [];
+
+        // Loop through myData from where.js
+        for (let row of myData) {
+            let latitude = row[0];
+            let longitude = row[1];
+            let name = row[2];
+
+            // Add marker to the map
+            let marker = L.marker([latitude, longitude])
+                .addTo(map)
+                .bindPopup(name);
+
+            markers.push(marker);
+        }
+
+        // Zoom map to show all markers
+        if (markers.length > 0) {
+            let group = L.featureGroup(markers);
+            map.fitBounds(group.getBounds());
+        }
+    </script>
+</body>
+</html>
